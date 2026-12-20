@@ -1,0 +1,69 @@
+{
+  "asset": "BTC",
+  "deriv_symbol": "cryBTCUSD",
+  "enabled": true,
+  "mode": "soft_filter",
+  "account_risk": {
+    "max_daily_loss_pct": 5,
+    "max_total_drawdown_pct": 10,
+    "caution_threshold_ratio": 0.75
+  },
+  "fallback_mode": {
+    "allow_without_dom_or_tape": true,
+    "neutral_score": 52,
+    "default_decision": "full",
+    "reduced_when_simulated": true
+  },
+  "scoring": {
+    "full_size_min_score": 62,
+    "reduced_size_min_score": 35,
+    "extreme_contradiction_skip_score": 18,
+    "min_contradicting_pillars_for_skip": 3
+  },
+  "absorption": {
+    "delta_div_lookback": 12,
+    "min_imbalance_ratio": 0.18,
+    "absorption_weight": 0.30
+  },
+  "aggression": {
+    "tape_velocity_window_ms": 5000,
+    "spike_multiplier": 1.75,
+    "aggression_weight": 0.25
+  },
+  "exhaustion": {
+    "exhaustion_bars": 4,
+    "vol_decay_threshold": 0.62,
+    "exhaustion_weight": 0.20
+  },
+  "balance": {
+    "vp_lookback_sessions": 2,
+    "va_rejection_tolerance": 0.0025,
+    "balance_weight": 0.25
+  },
+  "risk_base": {
+    "atr_multiplier": 3,
+    "adjusted_breakeven": true,
+    "ema_fast": 15,
+    "ema_slow": 50,
+    "rsi_period": 14
+  },
+  "optional_hooks": {
+    "vwap": {
+      "enabled": false,
+      "max_distance_pct": 0.004,
+      "weight_bonus": 8
+    },
+    "gamma": {
+      "enabled": false,
+      "positive_gamma_reversion_bias": true,
+      "negative_gamma_acceleration_bias": true,
+      "weight_bonus": 8
+    }
+  },
+  "resilience": {
+    "max_retries": 4,
+    "base_delay_ms": 400,
+    "max_delay_ms": 12000,
+    "jitter_ratio": 0.2
+  }
+}

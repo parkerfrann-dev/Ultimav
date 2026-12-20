@@ -1,0 +1,6 @@
+{
+  "name": "Meridian BTC · Order Flow & SMC Engine",
+  "description": "Quantitative BTC/Deriv trading validation engine combining SMC/ICT structure, EMA 15/50, RSI 14, ATR x3, adjusted breakeven, funded risk limits (5% daily / 10% total), and non-blocking Order Flow Soft Filter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
